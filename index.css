@@ -1,0 +1,246 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Gravitas+One&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family:  "poppins", sans-serif;
+}
+a{
+    color: white;
+    text-decoration: none;
+    cursor: pointer; 
+}
+a:hover{
+    color: green;
+    
+}
+.navbar>.logo{
+    text-transform: uppercase;
+    text-shadow: 2px 2px 2px black;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    font-size: 20px;
+}
+.navbar{
+    width: 100%;
+    height: 50%;
+    background-color: black;
+    display: flex;
+    flex-direction: row;
+    gap: 50%;
+    align-items: center;
+    padding: 40px 20px;
+    text-transform: capitalize;
+    padding-left: 50px;
+    visibility: visible;
+    opacity: 0;
+    animation: show-cont 1.5s linear forwards;
+    animation-delay: 0.5s;
+}
+@keyframes show-cont{
+    100%{
+        visibility: visible;
+        opacity: 1;
+    }
+}
+nav>ul{
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+    text-shadow: 2px 2px 2px black;
+}
+ul>li{
+    list-style: none;
+    font-weight: lighter;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+ul>li:hover a,
+ul>li.active a{
+    color: #7cf03d;
+}
+.home>.outer{
+    color:white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 50px;
+    margin-top: 50px;
+}
+.outer>h1{
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+.outer>h2{
+    text-transform: capitalize;
+    margin-bottom: 10px;
+}
+.outer>p{
+    width: 80%;
+    word-spacing: 1.5px;
+    margin-bottom: 10px;
+    line-height: 30px;
+    letter-spacing: 1px;
+}
+.outer>.btn{
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+}
+.btn>.inner{
+    margin-left: 50px;
+}
+button{
+    height: 40px;
+    width: 200px;
+    border-radius: 10px;
+    background-color:green;
+    color: white;
+    border:2px solid black;
+    font-size: 15px;
+    font-weight: bolder;
+    text-transform: capitalize;
+    cursor: pointer;
+    transition: .5s;
+}
+button:hover{
+    background: transparent ;
+    color: #7cf03d;
+    box-shadow: none;
+    border-color: green;
+}
+.btn>.inner>a{
+    display: inline-flex;
+    border-radius: 50%;
+    padding: 8px;
+    border:2px solid green;
+    margin-left: 8px;
+    color: green;
+    cursor: pointer;
+}
+.inner>a:hover{
+    color: white;
+    background-color:green ;
+    transition: .2s;
+}
+body>.out{
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    visibility: visible;
+    opacity: 0;
+    animation: show-cont 1.5s linear forwards;
+    animation-delay: 1.2s;
+}
+.out>.homeimg{
+    margin-right: 10%;
+    margin-top: 2%;
+}
+.homeimg>.outerimg{
+    position: relative;
+    width: 32vw;
+    height: 32vw;
+    border-radius: 50%;
+    padding: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+.homeimg>.outerimg::before,
+.homeimg>.outerimg::after{
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: conic-gradient(transparent,transparent,transparent, green);
+    transform: rotate(0deg);
+    animation: rotate-border 10s linear infinite;
+}
+.homeimg>.outerimg::after{
+    animation-delay: -5s;
+}
+@keyframes rotate-border{
+    100%{
+        transform: rotate(360deg);
+    }
+}
+.outerimg>.innerimg{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: black;
+    border-radius: 50%;
+    border: .1px solid black;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+}
+.innerimg>img{
+    position: absolute;
+    margin-left: 18%;
+    width: 130%;
+    height: 120%;
+    object-fit: cover;
+    mix-blend-mode: lighten;
+}
+.bars-animation{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    z-index: -1;
+}
+.bars-animation>.bar{
+    height: 100%;
+    width: 100%;
+    background-color: black;
+    border: 2px solid black;
+    transform: translateY(-100%);
+    animation: show-bars .5s ease-in-out forwards;
+    animation-delay: calc(.1s*var(--i));
+}
+@keyframes show-bars{
+  100%{
+    transform: translateY(0%);
+    }
+}
+.outer>h2>span{ 
+    position: relative;
+    display: inline-block;
+    color: transparent;
+    -webkit-text-stroke: .7px green;
+    animation: display-text 16s linear infinite;
+}
+.outer>h2>span::before{
+    content: attr(data-text);
+    position: absolute;
+    width: 0;
+    border-right: 2px solid green;
+    color: green;
+    white-space: nowrap;
+    overflow: hidden;
+    animation:fill-text 4s linear infinite ;
+}
+@keyframes fill-text{
+    10%,100%{
+        width: 0;
+    }
+    70%,90%{
+        width: 100%;
+    }
+}
+@keyframes display-text{
+    25%,100%{
+        display: inline-block;
+    } 
+}
+
+
+
+
+   
+
